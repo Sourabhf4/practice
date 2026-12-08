@@ -1,36 +1,17 @@
 pipeline {
-
     agent any
 
     stages {
-
-        stage('Checkout') {
+        stage('checkout') {
             steps {
-                checkout scm
+                echo 'pull code '
+                git branch: "main" , url:"https://github.com/Sourabhf4/practice.git"
             }
         }
-
-        stage('Terraform Init') {
+        stage('apply') {
             steps {
-                sh 'terraform init'
-            }
-        }
-
-        stage('Terraform Validate') {
-            steps {
-                sh 'terraform validate'
-            }
-        }
-
-        stage('Terraform Plan') {
-            steps {
-                sh 'terraform plan'
-            }
-        }
-
-        stage('Terraform Apply') {
-            steps {
-                sh 'terraform apply -auto-approve'
+                echo 'create infra '
+                sh "terraform apply -auto-approve"   
             }
         }
     }
